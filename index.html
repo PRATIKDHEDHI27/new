@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real Estate — Client Pages</title>
+  <style>
+    :root{
+      --accent: #0f172a;
+      --muted: #6b7280;
+      --glass: rgba(255,255,255,0.85);
+      --card-shadow: 0 6px 20px rgba(15,23,42,0.08);
+      --radius: 12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#f8fafc;color:var(--accent);line-height:1.45}
+    header{background:#fff;border-bottom:1px solid #eef2f7;position:sticky;top:0;z-index:10}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Navigation */
+    .nav{display:flex;align-items:center;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .brand svg{width:34px;height:34px}
+    nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    nav a.active{color:var(--accent)}
+    .cta{margin-left:auto}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+
+    /* Hero / Home */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;padding:36px 0}
+    .hero h1{font-size:48px;margin:0 0 14px}
+    .search{display:flex;gap:10px;align-items:center;margin-top:8px}
+    .search input{flex:1;padding:14px;border-radius:10px;border:1px solid #e6eef7;font-size:16px}
+    .search button{padding:12px 14px;border-radius:10px;border:none;background:#111827;color:#fff;font-weight:700}
+    .hero-card{background:var(--glass);padding:18px;border-radius:14px;box-shadow:var(--card-shadow)}
+    .hero-card img{width:100%;height:260px;object-fit:cover;border-radius:10px}
+
+    .featured{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .card{background:#fff;padding:12px;border-radius:12px;box-shadow:var(--card-shadow)}
+    .card img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+    .card h3{margin:12px 0 6px;font-size:18px}
+    .price{font-weight:800;font-size:18px}
+    .meta{color:var(--muted);font-size:14px}
+
+    /* Sections */
+    section{padding:36px 0;border-top:1px solid #f1f5f9}
+    h2.section-title{font-size:24px;margin:0 0 16px}
+
+    /* Listing grid */
+    .listing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+    .listing-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--card-shadow)}
+    .listing-card img{width:100%;height:160px;object-fit:cover}
+    .listing-body{padding:12px}
+
+    /* Details */
+    .details{display:grid;grid-template-columns:1fr 380px;gap:24px}
+    .gallery img{width:100%;height:220px;object-fit:cover;border-radius:10px}
+    .detail-meta{background:#fff;padding:16px;border-radius:12px;box-shadow:var(--card-shadow)}
+    .detail-meta .row{display:flex;justify-content:space-between;margin-bottom:8px}
+
+    /* Contact */
+    .contact-card{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+    form{background:#fff;padding:18px;border-radius:12px;box-shadow:var(--card-shadow)}
+    label{display:block;margin-bottom:6px;font-weight:600}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef7;margin-bottom:12px}
+    textarea{min-height:120px}
+
+    /* Footer */
+    footer{padding:28px 0;text-align:center;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .details{grid-template-columns:1fr}
+      .contact-card{grid-template-columns:1fr}
+      header .container{padding:14px}
+      .hero h1{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="banner">
+      <div class="brand">
+        <!-- Simple logo -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 11.5L12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V11.5z" stroke="#0f172a" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <div>Real Estate</div>
+      </div>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#listings">Listings</a></li>
+          <li><a href="#details">Details</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+      <div class="cta"><a class="btn" href="#contact">Get in touch</a></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home">
+      <div class="container hero">
+        <div>
+          <h1>Find Your Dream Home</h1>
+          <p class="meta">Search from verified listings, filter by budget, neighbourhood and amenities.</p>
+          <div class="search" role="search" aria-label="Property search">
+            <input type="search" placeholder="Search by city, neighborhood or ZIP code" />
+            <button aria-label="Search">Search</button>
+          </div>
+
+          <div class="featured">
+            <div class="card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQg_zXZDlTmDfEp_ETsOFkBXtTgQRFDSoNLFA&s" alt=" " />
+              <h3>4 Beds | 3 Baths</h3>
+              <div class="meta">$500,000</div>
+            </div>
+            <div class="card">
+              <img src="https://d3i4iutd7gjopt.cloudfront.net/eliteproperty/media/property_7079_1752734436_672075546elite-property-the-parkway-dubai-hills-05072025143234.jpg" alt="Featured property 2" />
+              <h3>3 Beds | 2 Baths</h3>
+              <div class="meta">$350,000</div>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <!-- PROPERTY LISTING -->
+    <section id="listings">
+      <div class="container">
+        <h2 class="section-title">Property Listing</h2>
+        <p class="meta">Filter and browse listings. Click a card to see details.</p>
+
+        <div class="listing-grid">
+          <article class="listing-card">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="Sunny Suburban Home" />
+            <div class="listing-body">
+              <h3>Sunny Suburban Home</h3>
+              <div class="meta">4 beds • 3 baths • 2,400 sqft</div>
+              <div class="price">$420,000</div>
+            </div>
+          </article>
+
+          <article class="listing-card">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" alt="Modern City Apartment" />
+            <div class="listing-body">
+              <h3>Modern City Apartment</h3>
+              <div class="meta">2 beds • 2 baths • 1,100 sqft</div>
+              <div class="price">$280,000</div>
+            </div>
+          </article>
+
+         
+
+          <article class="listing-card">
+            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688" alt="Lakefront Villa" />
+            <div class="listing-body">
+              <h3>Lakefront Villa</h3>
+              <div class="meta">5 beds • 4 baths • 3,500 sqft</div>
+              <div class="price">$1,200,000</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPERTY DETAILS -->
+    <section id="details">
+      <div class="container">
+        <h2 class="section-title">Property Details</h2>
+        <div class="details">
+          <div>
+            <div class="gallery">
+              <img src="https://images.unsplash.com/photo-1600585154154-98c94c0d2b8c" alt="Main property image" />
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px">
+                <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511" alt="detail 1" style="height:80px;object-fit:cover;border-radius:8px" />
+                <img src="https://images.unsplash.com/photo-1502672023488-70e25813eb80" alt="detail 2" style="height:80px;object-fit:cover;border-radius:8px" />
+                <img src="https://images.unsplash.com/photo-1505691723518-36a5ac3be353" alt="detail 3" style="height:80px;object-fit:cover;border-radius:8px" />
+              </div>
+            </div>
+
+            <div style="margin-top:14px;background:#fff;padding:14px;border-radius:12px;box-shadow:var(--card-shadow)">
+              <h3>About this property</h3>
+              <p class="meta">A beautiful well-maintained home located in a family friendly neighbourhood. Close to schools, parks, and public transport.</p>
+              <ul class="meta">
+                <li>Built: 2016</li>
+                <li>Lot Size: 0.22 acres</li>
+                <li>Parking: 2-car garage</li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="detail-meta">
+            <div class="row"><strong>$500,000</strong><span class="meta">4 Beds • 3 Baths</span></div>
+            <div style="margin:12px 0">Contact agent for a tour</div>
+            <a class="btn" href="#contact">Request Visit</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact Page</h2>
+        <p class="meta">Reach out for inquiries, showings or seller consultations.</p>
+
+        <div class="contact-card">
+          <form aria-label="Contact form">
+            <label for="name">Full name</label>
+            <input id="name" placeholder="Your full name" />
+
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" />
+
+            <label for="phone">Phone</label>
+            <input id="phone" placeholder="+91 98765 43210" />
+
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell us what you're looking for..."></textarea>
+
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+
+          <div style="padding:12px">
+            <div class="card" style="padding:16px">
+              <h3>Office</h3>
+              <p class="meta">123 Main Street, Rajkot, Gujarat</p>
+              <p class="meta">Phone: +91 98765 43210</p>
+              <p class="meta">Email: contact@realestate.example</p>
+            </div>
+
+            <div style="margin-top:12px;background:#fff;padding:16px;border-radius:12px;box-shadow:var(--card-shadow)">
+              <h4>Working Hours</h4>
+              <p class="meta">Mon — Fri: 9:00 AM — 6:00 PM</p>
+              <p class="meta">Sat: 10:00 AM — 2:00 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Us</h2>
+        <div style="display:grid;grid-template-columns:1fr 350px;gap:20px;align-items:center">
+          <div>
+            <p class="meta">We are a client-first real estate agency focused on matching families and buyers with the right home. Our experienced agents provide end-to-end support from search to close.</p>
+            <ul class="meta">
+              <li>Trusted for 10+ years</li>
+              <li>5000+ homes sold</li>
+              <li>Local market experts</li>
+            </ul>
+          </div>
+         
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2025 Real Estate — All rights reserved
+    </div>
+  </footer>
+
+  <!-- Optional small script to add 'active' class on nav links while scrolling -->
+  <script>
+    const links = document.querySelectorAll('nav a');
+    const sections = [...document.querySelectorAll('section')];
+    function onScroll(){
+      const pos = window.scrollY + 120;
+      for(const s of sections){
+        if(pos >= s.offsetTop && pos < s.offsetTop + s.offsetHeight){
+          links.forEach(l=>l.classList.remove('active'));
+          const a = document.querySelector('nav a[href="#'+s.id+'"]');
+          if(a) a.classList.add('active');
+        }
+      }
+    }
+    window.addEventListener('scroll', onScroll);
+  </script>
+</body>
+</html>
